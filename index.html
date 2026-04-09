@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFO Careers Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0f172a;color:#fff;}
+
+/* HEADER */
+header{
+position:sticky;
+top:0;
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:#020617;
+z-index:1000;
+}
+header h2{color:#facc15;}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:100px 20px;
+background:linear-gradient(135deg,#facc15,#1e293b);
+color:#000;
+}
+.hero h1{font-size:42px;margin-bottom:20px;}
+
+/* BUTTON */
+.btn{
+display:inline-block;
+padding:12px 25px;
+margin:10px;
+background:#000;
+color:#facc15;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* URGENCY */
+.timer{
+font-size:20px;
+margin-top:10px;
+font-weight:bold;
+}
+
+/* LIVE USERS */
+.live{
+margin-top:10px;
+font-size:14px;
+}
+
+/* EMAIL FORM */
+.email-box{
+margin-top:20px;
+}
+.email-box input{
+padding:10px;
+border:none;
+border-radius:5px;
+width:200px;
+}
+.email-box button{
+padding:10px 15px;
+background:#000;
+color:#facc15;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* CARDS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:60px 20px;
+}
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+width:260px;
+}
+.best{
+border:2px solid #facc15;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>FIFO Careers Hub</h2>
+<a href="https://t.me/fifoinsider" class="btn">Contact</a>
+</header>
+
+<section class="hero">
+
+<h1>Secure Your FIFO Job in Australia</h1>
+
+<!-- COUNTDOWN -->
+<div class="timer" id="timer">Loading...</div>
+
+<!-- LIVE USERS -->
+<div class="live" id="liveUsers">👥 23 people viewing now</div>
+
+<a href="https://t.me/fifoinsider" class="btn">Start Now</a>
+
+<!-- EMAIL -->
+<div class="email-box">
+<input type="email" placeholder="Enter your email">
+<button>Get Info</button>
+</div>
+
+</section>
+
+<!-- PACKAGES -->
+<section class="cards">
+
+<div class="card">
+<h3>Starter</h3>
+<h2>$50</h2>
+<a href="https://www.paypal.com/ncp/payment/XF88Z57GDD43G" class="btn">Buy</a>
+</div>
+
+<div class="card best">
+<h3>Pro ⭐</h3>
+<h2>$100</h2>
+<a href="https://www.paypal.com/ncp/payment/UBJH5HULDVD3A" class="btn">Buy</a>
+</div>
+
+<div class="card">
+<h3>Premium</h3>
+<h2>$150</h2>
+<a href="https://www.paypal.com/ncp/payment/MSF8MMBE6NC9A" class="btn">Buy</a>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 FIFO Careers Hub</p>
+</footer>
+
+<script>
+// COUNTDOWN TIMER (24h reset)
+var countDownDate = new Date().getTime() + (24 * 60 * 60 * 1000);
+
+var x = setInterval(function() {
+var now = new Date().getTime();
+var distance = countDownDate - now;
+
+var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+"⏳ Offer ends in: " + hours + "h " + minutes + "m " + seconds + "s";
+
+if(distance < 0){
+countDownDate = new Date().getTime() + (24 * 60 * 60 * 1000);
+}
+}, 1000);
+
+// LIVE USERS RANDOM
+setInterval(function(){
+var num = Math.floor(Math.random()*20)+15;
+document.getElementById("liveUsers").innerHTML =
+"👥 " + num + " people viewing now";
+}, 3000);
+</script>
+
+</body>
+</html>
